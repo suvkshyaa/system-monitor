@@ -1,0 +1,28 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: system-monitor-backend
+    restart: unless-stopped
+    expose:
+      - "5000"
+    networks:
+      - monitor-net
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: system-monitor-frontend
+    restart: unless-stopped
+    ports:
+      - "3002:80"
+    depends_on:
+      - backend
+    networks:
+      - monitor-net
+
+networks:
+  monitor-net:
+    driver: bridge
